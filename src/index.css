@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-duha-espresso: #3B2418;
+  --color-duha-chocolate: #593B2A;
+  --color-duha-caramelo: #B77942;
+  --color-duha-cappuccino: #D7BE9E;
+  --color-duha-latte: #F2E8D8;
+  --color-duha-verde: #52634B;
+  --color-duha-dourado: #C6A15B;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+@keyframes duha-sunrise {
+  0%, 100% {
+    transform: translateY(5px);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+}
+
+@keyframes duha-rays {
+  0%, 100% {
+    transform: translateY(5px) scale(0.92);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(0px) scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-duha-sun {
+  animation: duha-sunrise 4.5s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.animate-duha-rays {
+  animation: duha-rays 4.5s ease-in-out infinite;
+  transform-origin: 50px 58px;
+}
