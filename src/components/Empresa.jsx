@@ -17,7 +17,7 @@ export function Empresa() {
           <div className="lg:col-span-6 relative">
             <div className="aspect-[4/3] rounded-lg overflow-hidden shadow-2xl border border-duha-cappuccino/50">
               <img
-                src="https://unsplash.com"
+                src="/images/empresa-torrefacao.png"
                 alt="Preparação e seleção cuidadosa de café na Café Duha"
                 className="w-full h-full object-cover"
                 loading="lazy"
