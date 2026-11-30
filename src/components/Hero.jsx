@@ -23,12 +23,12 @@ export function Hero() {
       {/* Conteúdo */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="max-w-3xl space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-duha-dourado/40 bg-duha-chocolate/40 backdrop-blur-sm">
+          {/*<div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-duha-dourado/40 bg-duha-chocolate/40 backdrop-blur-sm">
             <span className="w-2 h-2 rounded-full bg-duha-dourado" />
             <span className="text-xs font-medium uppercase tracking-[0.2em] text-duha-cappuccino">
               Industrialização de Café para Terceiros
             </span>
-          </div>
+          </div>*/}
 
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-duha-latte leading-[1.15]">
             Transformamos café em experiências extraordinárias.

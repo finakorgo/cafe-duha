@@ -33,7 +33,7 @@ export function Header() {
         {/* Logotipo */}
         <a href="#inicio" className="flex items-center gap-3 group">
           <LogoDuha />
-          <div className="flex flex-col">
+          <div className="flex flex-col p-1">
             <span className="font-serif text-xl sm:text-2xl font-bold tracking-wider text-duha-latte">
               CAFÉ DUHA
             </span>
