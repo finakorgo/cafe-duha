@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import {
   Award,
   Layers,
@@ -6,6 +7,11 @@ import {
   ShieldCheck,
   Handshake,
 } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const diferenciais = [
   {
@@ -47,8 +53,37 @@ const diferenciais = [
 ];
 
 export function Diferenciais() {
+  const sectionRef = useRef(null);
+
+    useGSAP(
+    () => {
+      gsap.fromTo(
+        '.diferencial-card',
+        { y: 30, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.65,
+          stagger: 0.1,
+          ease: 'power2.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 88%',
+            once: true,
+          },
+        }
+      );
+    },
+    { scope: sectionRef }
+  );
+
   return (
-    <section id="diferenciais" className="py-20 lg:py-28 bg-duha-latte">
+    <section
+      ref={sectionRef}
+      id="diferenciais"
+      className="py-20 lg:py-28 bg-duha-latte"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-duha-caramelo">
@@ -67,7 +102,7 @@ export function Diferenciais() {
           {diferenciais.map(({ titulo, descricao, Icone }) => (
             <div
               key={titulo}
-              className="bg-white/75 p-7 rounded-xl border border-duha-cappuccino/50 hover:border-duha-caramelo transition-all duration-300 shadow-sm hover:shadow-md space-y-4"
+              className="diferencial-card bg-white/75 p-7 rounded-xl border border-duha-cappuccino/50 hover:border-duha-caramelo transition-all duration-300 shadow-sm hover:shadow-md space-y-4"
             >
               <div className="w-12 h-12 rounded-lg bg-duha-espresso text-duha-dourado flex items-center justify-center">
                 <Icone className="w-6 h-6" />

@@ -1,3 +1,10 @@
+import { useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
+
 const etapas = [
   {
     numero: '01',
@@ -27,8 +34,31 @@ const etapas = [
 ];
 
 export function Processo() {
+  const sectionRef = useRef(null);
+
+  useGSAP(
+    () => {
+      gsap.from('.etapa-item', {
+        y: 35,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.15,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 80%',
+          once: true,
+        },
+      });
+    },
+    { scope: sectionRef }
+  );
+
   return (
-    <section className="py-20 lg:py-28 bg-duha-chocolate text-duha-latte">
+    <section
+      ref={sectionRef}
+      className="py-20 lg:py-28 bg-duha-chocolate text-duha-latte"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-duha-dourado">
@@ -54,7 +84,7 @@ export function Processo() {
             {etapas.map((etapa, index) => (
               <div
                 key={etapa.numero}
-                className="relative flex lg:flex-col items-start lg:items-center lg:text-center gap-5 lg:gap-4"
+                className="etapa-item relative flex lg:flex-col items-start lg:items-center lg:text-center gap-5 lg:gap-4"
               >
                 {/* Linha conectora Vertical Mobile */}
                 {index < etapas.length - 1 && (
@@ -88,3 +118,4 @@ export function Processo() {
     </section>
   );
 }
+

@@ -1,4 +1,10 @@
+import { useRef } from 'react';
 import { Flame, Cog, PackageCheck } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const servicos = [
   {
@@ -31,8 +37,38 @@ const servicos = [
 ];
 
 export function Servicos() {
+  const sectionRef = useRef(null);
+
+   useGSAP(
+    () => {
+      gsap.fromTo(
+        '.servico-card',
+        { y: 35, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.75,
+          stagger: 0.16,
+          ease: 'power3.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 88%',
+            once: true,
+          },
+        }
+      );
+    },
+    { scope: sectionRef }
+  );
+
+
   return (
-    <section id="servicos" className="py-20 lg:py-28 bg-duha-espresso text-duha-latte">
+    <section
+      ref={sectionRef}
+      id="servicos"
+      className="py-20 lg:py-28 bg-duha-espresso text-duha-latte"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-duha-dourado">
@@ -51,7 +87,7 @@ export function Servicos() {
           {servicos.map(({ titulo, descricao, imagem, alt, Icone }) => (
             <article
               key={titulo}
-              className="group bg-duha-chocolate/50 border border-duha-cappuccino/15 rounded-lg overflow-hidden flex flex-col hover:border-duha-dourado/50 transition-all duration-300"
+              className="servico-card group bg-duha-chocolate/50 border border-duha-cappuccino/15 rounded-lg overflow-hidden flex flex-col hover:border-duha-dourado/50 transition-all duration-300"
             >
               <div className="relative h-56 overflow-hidden">
                 <img
@@ -92,3 +128,4 @@ export function Servicos() {
     </section>
   );
 }
+

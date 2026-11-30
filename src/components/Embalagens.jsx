@@ -1,8 +1,50 @@
+import { useRef } from 'react';
 import { Package, Sparkles, Tag } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export function Embalagens() {
+  const sectionRef = useRef(null);
+
+  useGSAP(
+    () => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 78%',
+          once: true,
+        },
+      });
+
+      tl.from('.embalagem-card', {
+        y: 45,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.2,
+        ease: 'power3.out',
+      }).from(
+        '.embalagem-banner',
+        {
+          y: 25,
+          opacity: 0,
+          duration: 0.65,
+          ease: 'power2.out',
+        },
+        '-=0.35'
+      );
+    },
+    { scope: sectionRef }
+  );
+
   return (
-    <section id="embalagens" className="py-20 lg:py-28 bg-white/60">
+    <section
+      ref={sectionRef}
+      id="embalagens"
+      className="py-20 lg:py-28 bg-white/60"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-duha-caramelo">
@@ -17,10 +59,10 @@ export function Embalagens() {
           </p>
         </div>
 
-        {/* Cards de 250g e 1kg com imagens individuais em proporção 3:4 */}
+        {/* Cards de 250g e 1kg */}
         <div className="grid md:grid-cols-2 gap-10 max-w-5xl mx-auto">
           {/* Opção 250g */}
-          <div className="group bg-duha-latte rounded-xl p-8 border border-duha-cappuccino/60 shadow-lg flex flex-col items-center text-center space-y-6">
+          <div className="embalagem-card group bg-duha-latte rounded-xl p-8 border border-duha-cappuccino/60 shadow-lg flex flex-col items-center text-center space-y-6">
             <div className="relative w-full max-w-[280px] aspect-[3/4] rounded-xl overflow-hidden shadow-xl border border-duha-cappuccino/70 bg-[#E6D5BE]">
               <img
                 src="/images/embalagem-250g.png"
@@ -47,7 +89,7 @@ export function Embalagens() {
           </div>
 
           {/* Opção 1kg */}
-          <div className="group bg-duha-latte rounded-xl p-8 border border-duha-cappuccino/60 shadow-lg flex flex-col items-center text-center space-y-6">
+          <div className="embalagem-card group bg-duha-latte rounded-xl p-8 border border-duha-cappuccino/60 shadow-lg flex flex-col items-center text-center space-y-6">
             <div className="relative w-full max-w-[280px] aspect-[3/4] rounded-xl overflow-hidden shadow-xl border border-duha-cappuccino/70 bg-[#E6D5BE]">
               <img
                 src="/images/embalagem-1kg.png"
@@ -74,7 +116,7 @@ export function Embalagens() {
         </div>
 
         {/* Destaque Marcas Próprias */}
-        <div className="mt-12 max-w-5xl mx-auto bg-duha-espresso text-duha-latte rounded-xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 border border-duha-dourado/40">
+        <div className="embalagem-banner mt-12 max-w-5xl mx-auto bg-duha-espresso text-duha-latte rounded-xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 border border-duha-dourado/40">
           <div className="flex items-start gap-4">
             <div className="w-12 h-12 rounded-lg bg-duha-dourado/20 border border-duha-dourado/40 flex items-center justify-center shrink-0">
               <Tag className="w-6 h-6 text-duha-dourado" />
