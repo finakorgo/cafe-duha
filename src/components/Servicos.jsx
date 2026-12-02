@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { Flame, Cog, PackageCheck } from 'lucide-react';
+import { Flame, Briefcase, PackageCheck } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -12,27 +12,28 @@ const servicos = [
     descricao:
       'Serviço de torrefação de café verde em grãos, com controle rigoroso do processo para desenvolver o aroma, o sabor e as características sensoriais desejadas pelo cliente.',
     imagem:
-      'https://unsplash.com',
+       '/images/servico-torrefacao.png',
     alt: 'Grãos de café sendo torrados',
     Icone: Flame,
   },
-  {
-    titulo: 'Moagem',
-    descricao:
-      'Serviço de moagem com adequação precisa da granulometria conforme a finalidade do produto — desde preparos filtrados e tradicionais até espresso e métodos especiais.',
-    imagem:
-      'https://unsplash.com',
-    alt: 'Café recém-moído com granulometria uniforme',
-    Icone: Cog,
-  },
+ 
   {
     titulo: 'Envasamento',
     descricao:
       'Acondicionamento do café em embalagens apropriadas, com selagem, acabamento profissional e atenção total à conservação do frescor e dos aromas do produto.',
     imagem:
-      'https://unsplash.com',
+      '/images/servico-envasamento.png',
     alt: 'Embalagens de café prontas para comercialização',
     Icone: PackageCheck,
+  },
+   {
+    titulo: 'Serviços de Consultoria',
+    descricao:
+      'Além de cafés exclusivos, ajudamos a sua cafeteria a crescer. Consultorias e acompanhamento especializado para sermos o seu aliado nos negócios.',
+    imagem:
+      '/images/servico-consultoria.png',
+    alt: 'Café recém-moído com granulometria uniforme',
+    Icone: Briefcase,
   },
 ];
 
@@ -75,7 +76,7 @@ export function Servicos() {
             Nossos Serviços
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl font-bold text-duha-latte">
-            Soluções completas para a sua marca de café
+            Soluções completas para o seu negócio.
           </h2>
           <p className="text-duha-cappuccino/85 text-base sm:text-lg font-light">
             Contrate etapas isoladas ou o ciclo completo de industrialização,
