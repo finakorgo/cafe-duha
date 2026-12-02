@@ -19,7 +19,7 @@ export function Empresa() {
               <img
                 src="/images/empresa-torrefacao.png"
                 alt="Preparação e seleção cuidadosa de café na Café Duha"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-[50%_28%]"
                 loading="lazy"
               />
             </div>
@@ -41,16 +41,11 @@ export function Empresa() {
             </h2>
 
             <p className="text-base sm:text-lg text-duha-chocolate leading-relaxed">
-              A <strong>Café Duha</strong> é especializada na prestação de serviços de
-              industrialização de café para produtores, empreendedores,
-              distribuidores e marcas próprias que buscam transformar sua
-              matéria-prima em um produto pronto para o mercado.
+             Dentro de uma cafeteria, entre conversas e xicaras, surgiu uma ideia, movida por paixões e sonhos, e, aliando a vivências e mundos completamente distintos, surgiu o <strong>Café DUHA</strong> torrefação de cafés especiais. E, sobre essa luz, deu-se o despertar de uma grande união.
             </p>
 
             <p className="text-base text-duha-chocolate/90 leading-relaxed">
-              Atuamos em cada etapa com rigor técnico e respeito às
-              características sensoriais de cada lote, entregando consistência e
-              valor agregado para a sua marca.
+             Somos especializados em extrair o melhor do nosso produto, atuamos em cada etapa com rigor técnico e respeito às características sensoriais de cada lote, entregando consistência e valor agregado em cada linha do nosso café.
             </p>
 
             <div className="pt-2 space-y-3">
