@@ -10,7 +10,7 @@ const etapas = [
     numero: "01",
     titulo: "Cafés Especiais",
     descricao:
-      "Nossos cafés especiais são selecionados com rigor e atenção a cada detalhe, priorizando qualidade, aroma e sabor.",
+      "Os cafés especiais são selecionados com rigor e atenção a cada detalhe, priorizando qualidade, aroma e sabor.",
   },
   {
     numero: "02",
