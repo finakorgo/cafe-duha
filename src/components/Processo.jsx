@@ -1,35 +1,38 @@
-import { useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
+import { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const etapas = [
   {
-    numero: '01',
-    titulo: 'Recebimento do café verde beneficiado',
-    descricao: 'Conferência e preparo inicial dos grãos enviados pelo cliente.',
+    numero: "01",
+    titulo: "Recebimento do café verde beneficiado",
+    descricao: "Conferência e preparo inicial dos grãos enviados pelo cliente.",
   },
   {
-    numero: '02',
-    titulo: 'Preparação e torrefação',
-    descricao: 'Controle térmico para extrair o melhor perfil sensorial de cada lote.',
+    numero: "02",
+    titulo: "Preparação e torrefação",
+    descricao:
+      "Controle térmico para extrair o melhor perfil sensorial de cada lote.",
   },
   {
-    numero: '03',
-    titulo: 'Moagem',
-    descricao: 'Granulometria ajustada conforme a finalidade comercial do produto.',
+    numero: "03",
+    titulo: "Cafés Especiais",
+    descricao:
+      "Nossos cafés especiais são selecionados com rigor e atenção a cada detalhe, priorizando qualidade, aroma e sabor.",
   },
   {
-    numero: '04',
-    titulo: 'Envasamento',
-    descricao: 'Acondicionamento e selagem em pacotes de 250g ou 1kg.',
+    numero: "04",
+    titulo: "Envasamento",
+    descricao: "Acondicionamento e selagem em pacotes de 250g ou 1kg.",
   },
   {
-    numero: '05',
-    titulo: 'Produto final pronto para comercialização',
-    descricao: 'Lote finalizado, padronizado e pronto para chegar ao seu consumidor.',
+    numero: "05",
+    titulo: "Produto final pronto para comercialização",
+    descricao:
+      "Lote finalizado, padronizado e pronto para chegar ao seu consumidor.",
   },
 ];
 
@@ -38,20 +41,20 @@ export function Processo() {
 
   useGSAP(
     () => {
-      gsap.from('.etapa-item', {
+      gsap.from(".etapa-item", {
         y: 35,
         opacity: 0,
         duration: 0.7,
         stagger: 0.15,
-        ease: 'power2.out',
+        ease: "power2.out",
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: 'top 80%',
+          start: "top 80%",
           once: true,
         },
       });
     },
-    { scope: sectionRef }
+    { scope: sectionRef },
   );
 
   return (
@@ -118,4 +121,3 @@ export function Processo() {
     </section>
   );
 }
-
