@@ -8,21 +8,22 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 const etapas = [
   {
     numero: "01",
-    titulo: "Recebimento do café verde beneficiado",
-    descricao: "Conferência e preparo inicial dos grãos enviados pelo cliente.",
-  },
-  {
-    numero: "02",
-    titulo: "Preparação e torrefação",
-    descricao:
-      "Controle térmico para extrair o melhor perfil sensorial de cada lote.",
-  },
-  {
-    numero: "03",
     titulo: "Cafés Especiais",
     descricao:
       "Nossos cafés especiais são selecionados com rigor e atenção a cada detalhe, priorizando qualidade, aroma e sabor.",
   },
+  {
+    numero: "02",
+    titulo: "Recebimento do café verde beneficiado",
+    descricao: "Conferência e preparo inicial dos grãos enviados pelo cliente.",
+  },
+  {
+    numero: "03",
+    titulo: "Preparação e torrefação",
+    descricao:
+      "Controle térmico para extrair o melhor perfil sensorial de cada lote.",
+  },
+
   {
     numero: "04",
     titulo: "Envasamento",
